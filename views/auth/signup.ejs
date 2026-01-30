@@ -1,0 +1,160 @@
+<%- include('../partials/head') %>
+</head>
+
+<body>
+  <%- include('../partials/nav') %>
+
+  <main class="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 py-12 px-4">
+    <div class="container mx-auto max-w-md">
+      <div class="bg-white rounded-lg shadow-lg p-8">
+        <h1 class="text-3xl font-bold mb-12 text-center text-gray-800">
+          Create Your Account
+        </h1>
+
+        <form action="/signup" method="POST" class="space-y-6">
+          <!-- Name Fields -->
+          <div class="grid grid-cols-2 gap-4">
+            <%- include('../partials/errors') %>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">
+                First Name
+              </label>
+              <input
+                type="text"
+                id="firstName"
+                name="firstName"
+                placeholder="John"
+                value = "<%=oldInput.firstName ? oldInput.firstName: '' %>"
+                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent transition"
+                required
+              />
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">
+                Last Name
+              </label>
+              <input
+                type="text"
+                id="lastName"
+                name="lastName"
+                    value = "<%=oldInput.lastName ? oldInput.lastName: '' %>"
+                placeholder="Doe"
+                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent transition"
+              />
+            </div>
+          </div>
+
+          <!-- Email -->
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">
+              Email Address
+            </label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+               value = "<%=oldInput.email ? oldInput.email: '' %>"
+              placeholder="your@email.com"
+              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent transition"
+              required
+            />
+          </div>
+
+          <!-- Password -->
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">
+              Password
+            </label>
+            <input
+              type="password"
+              name="password"
+              placeholder="Enter your password"
+              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent transition"
+              required
+            />
+          </div>
+
+          <!-- Confirm Password -->
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">
+              Confirm Password
+            </label>
+            <input
+              type="password"
+              name="confirmPassword"
+              placeholder="Confirm your password"
+              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent transition"
+              required
+            />
+          </div>
+
+          <!-- User Type -->
+          <div class="bg-gray-50 p-6 rounded-lg border border-gray-200">
+            <p class="text-sm font-semibold text-gray-800 mb-4">
+              Account Type
+            </p>
+
+            <label class="flex items-center cursor-pointer hover:bg-white p-2 rounded transition">
+              <input
+                type="radio"
+                name="userType"
+                value="guest"
+                class="w-4 h-4 text-red-500 focus:ring-red-500 cursor-pointer"
+                checked="<%= (oldInput.userType === 'guest' || !oldInput.userType) ? 'checked' : '' %>"
+              />
+              <span class="ml-3 text-gray-700 font-medium">Guest</span>
+            </label>
+
+            <label class="flex items-center cursor-pointer hover:bg-white p-2 rounded transition">
+              <input
+                type="radio"
+                name="userType"
+                value="host"
+                class="w-4 h-4 text-red-500 focus:ring-red-500 cursor-pointer" checked="<%= oldInput.userType === 'host' ? 'checked' : '' %>"
+              />
+              <span class="ml-3 text-gray-700 font-medium">Host</span>
+            </label>
+          </div>
+
+          <!-- Terms -->
+          <div class="bg-gray-50 p-6 rounded-lg border border-gray-200">
+            <label class="flex items-start cursor-pointer">
+              <input
+                type="checkbox"
+                name="term"
+                class="w-5 h-5 text-red-500 rounded focus:ring-red-500 mt-0.5 cursor-pointer"
+                required
+              />
+              <span class="ml-3 text-sm text-gray-700">
+                I agree to the
+                <span class="font-semibold text-gray-900">
+                  Terms and Conditions
+                </span>
+              </span>
+            </label>
+          </div>
+
+          <!-- Submit -->
+          <button
+            type="submit"
+            class="w-full bg-red-500 text-white font-semibold py-3 rounded-lg hover:bg-red-600 transition duration-300 transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 shadow-md mt-8"
+          >
+            Register
+          </button>
+
+          <p class="text-center text-sm text-gray-600 mt-6">
+            Already have an account?
+            <a
+              href="/login"
+              class="text-red-500 hover:text-red-600 font-semibold hover:underline transition"
+            >
+              Login here
+            </a>
+          </p>
+        </form>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
